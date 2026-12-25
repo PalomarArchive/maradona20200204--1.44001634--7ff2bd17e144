@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A lower bound of 1.44001634 for autocorrelation constant 1a"
+  description: >-
+    The target is (144001634 / 100000000 : ℝ) ≤ Constant1a.C1a, with C1a
+    defined in C1aLowerBound.Defs by the nonnegative L² autoconvolution
+    inequality. A perturbation of Pavel Akhtyamov’s 52-leaf certificate
+    improves its lower bound of 1.44 by 817/50000000. This is a lower
+    bound related to Erdős Problem 840, not an evaluation of the optimum.
+  authors:
+    - "entropy"
+  license: "MIT"
+  responsible_maintainers:
+    - "entropy"
+
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.NT"
+    - "math.OC"
+  msc2020:
+    - "42A16"
+    - "11B75"
+    - "90C22"
+
+sources:
+  - title: "Lower bound for Tao’s autocorrelation constant 1a"
+    authors:
+      - "Pavel Akhtyamov"
+    type: "other"
+    location: "https://github.com/akhtyamovpavel/c1a-lower-bound-lean4/tree/484d09201b1568482a8f4b507d4e184e01f8b165"
+    relationship: "adapts"
+    note: >-
+      Source of the 1.44 proof, definition, Fourier relaxation, partition,
+      endpoint, Period-2 and packed integer certificates. Apache-2.0.
+  - title: "An autocorrelation constant related to Sidon sets"
+    type: "other"
+    location: "https://teorth.github.io/optimizationproblems/constants/1a.html"
+    relationship: "background"
+  - title: "Erdős Problem 840"
+    type: "other"
+    location: "https://www.erdosproblems.com/840"
+    relationship: "background"
+
+status:
+  scope: >-
+    The original proof was compiled and audited before packaging. The
+    repackaged modules and comparator entry have not been built or replayed.
+    Counts refer to the Solution and its dependencies. The sole placeholder
+    in the independent Challenge theorem is excluded.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Constant1a.erdos840_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        The researcher directed the investigation and ran the original
+        builds. OpenAI Codex assisted with the perturbation estimates,
+        offline integer witness generation, Lean proofs, debugging and
+        packaging. Existing SDP certificates and the partition come from
+        Akhtyamov. The auxiliary numerical search is outside the proof.
+
+fidelity:
+  divergences: >-
+    The unconditional statement uses the same C1a definition in Challenge
+    and Solution. Challenge imports only Mathlib. The result is a lower
+    bound for the continuous constant and does not assert optimality.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    The audit excerpts refer to the source project before module migration.
+    No external review, registry verification or comparator pass is claimed.
